@@ -96,3 +96,8 @@ absolute_paths = "warn"
 # See https://github.com/lithoscomputer/sandbox-driver/pull/72.
 [profile.dev.package.sha2]
 opt-level = 3
+
+# Keep discovery from hashing debug information under the same 5 s deadline
+# when multiple loader tests start fixture plugins concurrently.
+[profile.dev.package.sandbox-driver-fixture-plugins]
+strip = "debuginfo"
